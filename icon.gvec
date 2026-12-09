@@ -2,7 +2,7 @@ gvec 1
 canvas 64 64
 
 // Ground shadow matching elementary OS 8 icon style
-radial g_shadow 32 58 26
+radial g_shadow 32 58 25
     stop 0 #0000004C
     stop 0.65 #00000018
     stop 1 #00000000
@@ -49,9 +49,14 @@ linear g_mtn_near 25 25 25 46
     stop 1 #1C2634
 end
 
-// Ground shadow
+// Ground shadow (elliptical via CTM squash so radial fades to 0% along entire rim)
+push
+translate 32 58
+scale 1 0.152
+translate -32 -58
 fill @g_shadow
-ellipse 32 58 25 3.8
+circle 32 58 25
+pop
 
 // Outer white photo mat frame
 fill @g_frame
