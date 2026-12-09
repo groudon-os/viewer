@@ -1,0 +1,133 @@
+/* ImageViewer.app local style overlay — Dark-by-default elementary viewer chrome
+ * Strictly conforms to docs/spec/15-milotic-uiml-and-css.md (finite v1 scope).
+ */
+
+.viewer-root {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: #1A1C20;
+}
+
+.header-title-group {
+    align: center;
+    gap: 8pt;
+}
+
+.viewer-title {
+    font-size: 13pt;
+    font-weight: semibold;
+}
+
+.viewer-badge {
+    padding: 2pt 8pt;
+    border-radius: 10pt;
+    background: @accent-bg;
+    color: @accent-text;
+    border: 1pt @accent-border;
+    font-size: 11pt;
+    font-weight: semibold;
+}
+
+.viewer-tool-btn {
+    min-height: 26pt;
+    padding: 3pt 8pt;
+    font-size: 12pt;
+}
+
+/* ---- Dark Canvas Stage ---- */
+
+.viewer-canvas {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: linear-gradient(vertical, #1F2228, #16181C);
+}
+
+.stage-center {
+    display: flex;
+    direction: column;
+    align: center;
+    justify: center;
+    grow: 1;
+    padding: 24pt;
+    gap: 16pt;
+}
+
+.artwork-frame {
+    display: flex;
+    align: center;
+    justify: center;
+    padding: 22pt;
+    background: #252932;
+    border: 1pt rgba(255, 255, 255, 0.10);
+    border-radius: 10pt;
+    inner-highlight: 1pt rgba(255, 255, 255, 0.08);
+    shadow: 0pt 6pt 22pt rgba(0, 0, 0, 0.48);
+}
+
+.stage-caption {
+    font-size: 12pt;
+    color: #9BA3B0;
+    text-align: center;
+}
+
+/* ---- Exact Dynamic GVEC v1 Zoom Sizes ---- */
+
+.zoom-48 {
+    width: 48pt;
+    height: 48pt;
+}
+
+.zoom-96 {
+    width: 96pt;
+    height: 96pt;
+}
+
+.zoom-144 {
+    width: 144pt;
+    height: 144pt;
+}
+
+.zoom-192 {
+    width: 192pt;
+    height: 192pt;
+}
+
+.zoom-256 {
+    width: 256pt;
+    height: 256pt;
+}
+
+/* ---- Bottom Info Bar ---- */
+
+.info-bar {
+    display: flex;
+    direction: row;
+    align: center;
+    justify: between;
+    min-height: 32pt;
+    padding: 6pt 14pt;
+    gap: 12pt;
+    background: #14161A;
+    border-top: 1pt rgba(255, 255, 255, 0.08);
+}
+
+.info-name {
+    font-size: 12pt;
+    font-weight: medium;
+    color: #EAECEF;
+}
+
+.info-meta {
+    font-size: 11pt;
+    color: #9BA3B0;
+    text-align: center;
+}
+
+.info-scale {
+    font-size: 11pt;
+    font-weight: semibold;
+    color: #64BAFF;
+    text-align: end;
+}
