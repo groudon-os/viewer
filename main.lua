@@ -40,7 +40,7 @@ local SHOWCASE_ITEMS = {
 
 local view_mode      = "welcome"  -- "welcome" | "canvas" | "error"
 local source_mode    = "folder"   -- "folder" | "showcase"
-local current_dir    = "/home"
+local current_dir    = "/Home/Pictures"
 local siblings       = {}         -- { path, name, size, ext, is_app }
 local sibling_idx    = 0
 local showcase_idx   = 1
@@ -1061,14 +1061,14 @@ function on_open_in_code()
     if source_mode ~= "folder" or active_ext() ~= "gvec" then
         return
     end
-    ui_launch_app("/apps/Code.app")
+    ui_launch_app("/Applications/Code.app")
 end
 
 function on_show_in_files()
     if source_mode ~= "folder" or active_path() == nil then
         return
     end
-    ui_launch_app("/apps/Files.app")
+    ui_launch_app("/Applications/Files.app")
 end
 
 function on_open_menu()
@@ -1186,10 +1186,10 @@ function on_key(key, mods)
     end
 end
 
--- ---- Startup: Auto-open /home/rayquaza-crest.gvec if available, else Welcome View ----
+-- ---- Startup: Auto-open /Home/Pictures/rayquaza-crest.gvec (fallback /Home/rayquaza-crest.gvec), else Welcome View ----
 
-local function startup_init()
-    local entries = scan_directory_siblings("/home", false)
+local function try_open_dir_sample(dir)
+    local entries = scan_directory_siblings(dir, false)
     if #entries > 0 then
         local target = entries[1].path
         for i = 1, #entries do
@@ -1199,9 +1199,20 @@ local function startup_init()
             end
         end
         if open_gfs_path(target, true) then
-            return
+            return true
         end
     end
+    return false
+end
+
+local function startup_init()
+    if try_open_dir_sample("/Home/Pictures") then
+        return
+    end
+    if try_open_dir_sample("/Home") then
+        return
+    end
+    current_dir = "/Home"
     enter_welcome_state()
 end
 
