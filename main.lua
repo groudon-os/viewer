@@ -239,7 +239,7 @@ local function is_supported_entry(ent, allow_hidden)
     if ent.is_dir then
         return false
     end
-    return ext == "png" or ext == "gvec" or ext == "gvecb"
+    return ext == "png" or ext == "jpg" or ext == "jpeg" or ext == "qoi" or ext == "gvec" or ext == "gvecb"
 end
 
 local function format_int_commas(n)
@@ -705,8 +705,8 @@ local function find_sibling_index(list, target_path, target_base)
 end
 
 local function make_error_copy(base, ext)
-    if ext == "png" then
-        return "Unable to Decode PNG",
+    if ext == "png" or ext == "jpg" or ext == "jpeg" or ext == "qoi" then
+        return "Unable to Decode Image",
                "“" .. base .. "” appears damaged, truncated, or exceeds viewer limits."
     elseif ext == "gvec" or ext == "gvecb" then
         return "Invalid GVEC v1 Graphic",
@@ -716,7 +716,7 @@ local function make_error_copy(base, ext)
                "“" .. base .. "” does not contain a readable GVEC v1 icon."
     end
     return "Unsupported File Format",
-           "“" .. base .. "” is not a supported PNG, GVEC v1, or .app image file."
+           "“" .. base .. "” is not a supported PNG, JPEG, QOI, GVEC v1, or .app image file."
 end
 
 local function build_media_record(path, dir, base, ext, res, fallback_bytes)
@@ -727,9 +727,19 @@ local function build_media_record(path, dir, base, ext, res, fallback_bytes)
     local unit = "pt"
 
     if is_png then
-        format_short = "PNG"
-        format_long = "PNG Image (Raster)"
-        pill = "PNG"
+        if ext == "jpg" or ext == "jpeg" then
+            format_short = "JPEG"
+            format_long = "JPEG Image (Raster)"
+            pill = "JPEG"
+        elseif ext == "qoi" then
+            format_short = "QOI"
+            format_long = "QOI Image (Lossless Raster)"
+            pill = "QOI"
+        else
+            format_short = "PNG"
+            format_long = "PNG Image (Raster)"
+            pill = "PNG"
+        end
         unit = "px"
     elseif ext == "app" then
         format_short = ".APP"
