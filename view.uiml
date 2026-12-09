@@ -1,45 +1,155 @@
-<window title="Image Viewer" width="680" height="520" min-width="520" min-height="380">
+<window title="Image Viewer" width="900" height="620" min-width="540" min-height="380" resizable="true">
     <header-bar class="viewer-header">
-        <button id="btn-open" slot="start" class="viewer-tool-btn" icon="document-open-symbolic" tooltip="Open File (Ctrl+O)" on-click="on_open">Open…</button>
+        <button id="btn-open" slot="start" class="viewer-icon-btn" icon="document-open-symbolic" tooltip="Open File (Ctrl+O)" on-click="on_open"/>
 
         <box slot="center" class="row tight header-title-group">
-            <label id="hdr-title" class="viewer-title">Image Viewer Landscape</label>
-            <label id="hdr-badge" class="viewer-badge">GVEC v1 • 150%</label>
+            <label id="hdr-title" class="viewer-title">Image Viewer</label>
+            <label id="hdr-badge" class="viewer-badge hidden"> </label>
         </box>
 
         <box slot="end" class="row tight">
-            <box class="linked">
-                <button id="btn-zoom-out" class="viewer-tool-btn" tooltip="Zoom Out (-)" on-click="on_zoom_out">−</button>
-                <button id="btn-zoom-fit" class="viewer-tool-btn" tooltip="Fit to Canvas (F)" on-click="on_zoom_fit">Fit</button>
-                <button id="btn-zoom-100" class="viewer-tool-btn" tooltip="Actual Size (0)" on-click="on_zoom_100">100%</button>
-                <button id="btn-zoom-in" class="viewer-tool-btn" tooltip="Zoom In (+)" on-click="on_zoom_in">+</button>
-            </box>
-            <box class="linked">
-                <button id="btn-prev" class="viewer-tool-btn" icon="go-previous-symbolic" tooltip="Previous Artwork (Left)" on-click="on_prev"/>
-                <button id="btn-next" class="viewer-tool-btn" icon="go-next-symbolic" tooltip="Next Artwork (Right)" on-click="on_next"/>
-            </box>
+            <button id="btn-info" class="viewer-icon-btn" icon="dialog-information-symbolic" tooltip="Image Properties (Ctrl+I)" on-click="on_toggle_info"/>
+            <button id="btn-menu" class="viewer-icon-btn" icon="open-menu-symbolic" tooltip="Image Actions" on-click="on_open_menu"/>
         </box>
     </header-bar>
 
     <overlay>
         <box class="viewer-root">
-            <!-- Dark Showcase Canvas -->
-            <scroll-view id="canvas-scroll" class="viewer-canvas">
-                <box class="stage-center">
-                    <box id="artwork-frame" class="artwork-frame">
-                        <vector id="bundle-artwork" class="zoom-144" src="icon.gvec" width="144" height="144"/>
-                        <vector id="media-canvas" class="zoom-144 hidden" width="144" height="144"/>
-                        <icon id="pack-artwork" class="zoom-144 hidden" name="multimedia-photo-viewer" size="144"/>
+            <!-- Workspace: Studio Stage + Collapsible 280pt Properties Inspector -->
+            <split-pane id="workspace-split" class="workspace-split" position="619">
+                <stack id="stage-stack" active="page-welcome" class="stage-stack">
+                    <!-- Welcome / Empty State -->
+                    <box id="page-welcome" class="empty-state">
+                        <icon name="multimedia-photo-viewer" size="64" class="empty-icon"/>
+                        <label class="empty-title">No Image Open</label>
+                        <label class="empty-subtitle">Open a PNG, GVEC v1 graphic, or .app icon from storage.</label>
+                        <box class="row tight format-chips">
+                            <label class="format-chip">PNG</label>
+                            <label class="format-chip">GVEC</label>
+                            <label class="format-chip">GVECB</label>
+                            <label class="format-chip">.APP</label>
+                        </box>
+                        <box class="row tight empty-actions">
+                            <button id="btn-welcome-open" class="suggested" icon="document-open-symbolic" on-click="on_open">Open File…</button>
+                            <button id="btn-welcome-icons" class="viewer-tool-btn" icon="image-x-generic-symbolic" on-click="on_browse_icons">Browse System Icons</button>
+                        </box>
                     </box>
-                    <label id="stage-subtitle" class="stage-caption">Bundle GVEC v1 Artwork • Linear-Light Analytic Rasterizer</label>
-                </box>
-            </scroll-view>
 
-            <!-- Bottom Information Bar -->
-            <box class="info-bar">
-                <label id="info-name" class="info-name">Image Viewer Landscape (icon.gvec)</label>
-                <label id="info-format" class="info-meta">GVEC v1 Linear-Light Vector • 144 × 144 pt</label>
-                <label id="info-scale" class="info-scale">150% • 1 / 12</label>
+                    <!-- Dark Studio Canvas State -->
+                    <box id="page-canvas" class="stage-page">
+                        <scroll-view id="canvas-scroll" class="viewer-canvas">
+                            <box class="stage-center">
+                                <box id="artwork-frame" class="artwork-frame checkerboard-dark">
+                                    <vector id="media-canvas" class="zoom-256 hidden" width="256" height="256"/>
+                                    <vector id="bundle-artwork" class="zoom-256 hidden" src="icon.gvec" width="256" height="256"/>
+                                    <icon id="pack-artwork" class="zoom-256 hidden" name="multimedia-photo-viewer" size="256"/>
+                                </box>
+                            </box>
+                        </scroll-view>
+                    </box>
+
+                    <!-- Recoverable Inline Error State -->
+                    <box id="page-error" class="empty-state">
+                        <icon name="dialog-warning" size="48" class="empty-icon"/>
+                        <label id="err-title" class="empty-title">Unable to Open File</label>
+                        <label id="err-detail" class="empty-subtitle">The selected file could not be decoded.</label>
+                        <box class="row tight empty-actions">
+                            <button id="btn-err-open" class="suggested" icon="document-open-symbolic" on-click="on_open">Open Another File…</button>
+                            <button id="btn-err-retry" class="viewer-tool-btn" icon="view-refresh-symbolic" on-click="on_reload">Retry</button>
+                            <button id="btn-err-code" class="viewer-tool-btn hidden" icon="accessories-text-editor-symbolic" on-click="on_open_in_code">Open in Code</button>
+                        </box>
+                        <box id="err-nav-row" class="row tight empty-nav-actions hidden">
+                            <button id="btn-err-prev" class="viewer-tool-btn" icon="go-previous-symbolic" on-click="on_prev">Previous</button>
+                            <button id="btn-err-next" class="viewer-tool-btn" icon="go-next-symbolic" on-click="on_next">Next</button>
+                        </box>
+                    </box>
+                </stack>
+
+                <!-- Toggleable 280pt Image Properties Inspector (Ctrl+I) -->
+                <box id="inspector-drawer" class="inspector-drawer hidden">
+                    <box class="row inspector-header">
+                        <label class="inspector-title">Image Properties</label>
+                        <box class="row tight">
+                            <label id="prop-format-pill" class="format-chip">GVEC</label>
+                            <button id="btn-info-close" class="viewer-icon-btn inspector-close-btn" icon="window-close-symbolic" tooltip="Close Properties (Esc)" on-click="on_close_info"/>
+                        </box>
+                    </box>
+
+                    <scroll-view class="inspector-scroll">
+                        <box class="inspector-body">
+                            <box class="prop-grid">
+                                <box class="prop-row">
+                                    <label class="prop-key">Name</label>
+                                    <label id="prop-name" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">Location</label>
+                                    <label id="prop-path" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">Format</label>
+                                    <label id="prop-format" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">Dimensions</label>
+                                    <label id="prop-dims" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">File Size</label>
+                                    <label id="prop-size" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">Zoom</label>
+                                    <label id="prop-zoom" class="prop-val">—</label>
+                                </box>
+                                <box class="prop-row">
+                                    <label class="prop-key">Folder</label>
+                                    <label id="prop-pos" class="prop-val">—</label>
+                                </box>
+                            </box>
+
+                            <box class="inspector-divider"/>
+
+                            <box class="inspector-section">
+                                <label class="inspector-section-label">Backdrop</label>
+                                <mode-buttons id="prop-backdrop" class="studio-mode" items="Checker,Dark,Light" selected="0" on-change="on_backdrop_mode"/>
+                            </box>
+
+                            <box class="inspector-divider"/>
+
+                            <box class="inspector-section">
+                                <label class="inspector-section-label">Actions</label>
+                                <box class="inspector-actions">
+                                    <button id="btn-prop-copy" class="viewer-tool-btn inspector-action-btn" icon="edit-copy-symbolic" on-click="on_copy_path">Copy Path</button>
+                                    <button id="btn-prop-code" class="viewer-tool-btn inspector-action-btn hidden" icon="accessories-text-editor-symbolic" on-click="on_open_in_code">Open in Code</button>
+                                    <button id="btn-prop-files" class="viewer-tool-btn inspector-action-btn" icon="folder-open-symbolic" on-click="on_show_in_files">Show in Files</button>
+                                </box>
+                            </box>
+                        </box>
+                    </scroll-view>
+                </box>
+            </split-pane>
+
+            <!-- 38pt Bottom Studio ActionBar -->
+            <box id="bottom-bar" class="action-bar hidden">
+                <box class="row tight">
+                    <box class="linked">
+                        <button id="btn-prev" class="viewer-tool-btn viewer-nav-btn" icon="go-previous-symbolic" tooltip="Previous Image (Left)" on-click="on_prev"/>
+                        <button id="btn-next" class="viewer-tool-btn viewer-nav-btn" icon="go-next-symbolic" tooltip="Next Image (Right)" on-click="on_next"/>
+                    </box>
+                    <label id="nav-counter" class="nav-counter">1 / 1</label>
+                </box>
+
+                <box class="row tight">
+                    <button id="btn-checker" class="viewer-icon-btn is-active" icon="view-grid-symbolic" tooltip="Toggle Transparency Grid (T)" on-click="on_toggle_checker"/>
+                    <box class="toolbar-divider"/>
+                    <box class="linked">
+                        <button id="btn-zoom-out" class="viewer-tool-btn viewer-zoom-icon" icon="zoom-out-symbolic" tooltip="Zoom Out (-)" on-click="on_zoom_out"/>
+                        <button id="btn-zoom-fit" class="viewer-tool-btn viewer-zoom-lbl" tooltip="Fit to Window (0)" on-click="on_zoom_fit">Fit</button>
+                        <button id="btn-zoom-100" class="viewer-tool-btn viewer-zoom-lbl" tooltip="Actual Size (1)" on-click="on_zoom_100">100%</button>
+                        <button id="btn-zoom-in" class="viewer-tool-btn viewer-zoom-icon" icon="zoom-in-symbolic" tooltip="Zoom In (+)" on-click="on_zoom_in"/>
+                    </box>
+                </box>
             </box>
         </box>
     </overlay>

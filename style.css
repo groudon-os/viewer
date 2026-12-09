@@ -1,25 +1,24 @@
-/* ImageViewer.app local style overlay — Dark-by-default elementary viewer chrome
+/* ImageViewer.app local style overlay — Achromatic dark-first elementary OS 8 studio viewer
  * Strictly conforms to docs/spec/15-milotic-uiml-and-css.md (finite v1 scope).
  */
 
+/* ---- Achromatic Dark Studio Chrome (R = G = B, zero blue tint) ---- */
+
 header-bar.viewer-header {
-    background: linear-gradient(vertical, #252932, #1D2026);
-    color: #EAECEF;
-    border-bottom: 1pt rgba(255, 255, 255, 0.08);
-    inner-highlight: 1pt rgba(255, 255, 255, 0.06);
+    height: 40pt;
+    min-height: 40pt;
+    padding: 0pt 8pt;
+    gap: 6pt;
+    background: linear-gradient(vertical, #222222, #1F1F1F);
+    color: #F0F0F0;
+    border-bottom: 1pt rgba(0, 0, 0, 0.55);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.05);
 }
 
 header-bar.viewer-header:backdrop {
-    background: #1B1E24;
-    color: #8C94A2;
+    background: #1E1E1E;
+    color: rgba(240, 240, 240, 0.55);
     inner-highlight: none;
-}
-
-.viewer-root {
-    display: flex;
-    direction: column;
-    grow: 1;
-    background: #1A1C20;
 }
 
 .header-title-group {
@@ -28,50 +27,158 @@ header-bar.viewer-header:backdrop {
 }
 
 .viewer-title {
+    font-family: sans;
     font-size: 13pt;
     font-weight: semibold;
-    color: #EAECEF;
+    color: #F0F0F0;
+    text-overflow: ellipsis;
 }
 
 .viewer-badge {
-    padding: 2pt 8pt;
-    border-radius: 10pt;
-    background: rgba(100, 186, 255, 0.16);
-    color: #8CD5FF;
-    border: 1pt rgba(100, 186, 255, 0.34);
+    padding: 2pt 7pt;
+    border-radius: 4pt;
+    background: rgba(255, 255, 255, 0.06);
+    color: #A3A3A3;
+    border: 1pt rgba(255, 255, 255, 0.08);
+    font-family: sans;
     font-size: 11pt;
-    font-weight: semibold;
+    font-weight: medium;
+}
+
+/* ---- Flat Neutral Studio Controls ---- */
+
+.viewer-icon-btn {
+    min-width: 28pt;
+    min-height: 26pt;
+    padding: 4pt 6pt;
+    background: transparent;
+    color: #E0E0E0;
+    border: 1pt transparent;
+    border-radius: 4pt;
+    inner-highlight: none;
+    shadow: none;
+    font-size: 12pt;
+    font-weight: medium;
+}
+
+.viewer-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.10);
+}
+
+.viewer-icon-btn:active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.16);
+}
+
+.viewer-icon-btn.is-active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.18);
+}
+
+.viewer-icon-btn:disabled {
+    opacity: 0.35;
+    background: transparent;
+    color: #8A8A8A;
+    border: 1pt transparent;
 }
 
 .viewer-tool-btn {
     min-height: 26pt;
-    padding: 3pt 8pt;
-    font-size: 12pt;
-    background: linear-gradient(vertical, #303540, #272B34);
-    color: #EAECEF;
-    border: 1pt rgba(255, 255, 255, 0.12);
-    inner-highlight: 1pt rgba(255, 255, 255, 0.08);
+    padding: 3pt 9pt;
+    background: #2B2B2B;
+    color: #E6E6E6;
+    border: 1pt rgba(255, 255, 255, 0.10);
+    border-radius: 4pt;
+    inner-highlight: 1pt rgba(255, 255, 255, 0.05);
     shadow: none;
+    font-size: 12pt;
+    font-weight: medium;
 }
 
 .viewer-tool-btn:hover {
-    background: linear-gradient(vertical, #3A404E, #2F3440);
-    border: 1pt rgba(255, 255, 255, 0.22);
+    background: #343434;
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.18);
 }
 
 .viewer-tool-btn:active {
-    background: #20232B;
-    border: 1pt rgba(255, 255, 255, 0.18);
+    background: #202020;
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.16);
     inner-highlight: none;
 }
 
-/* ---- Dark Canvas Stage ---- */
+.viewer-tool-btn.is-active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border: 1pt rgba(255, 255, 255, 0.22);
+    inner-highlight: none;
+}
+
+.viewer-tool-btn:disabled {
+    opacity: 0.35;
+    background: #252525;
+    color: #8A8A8A;
+    border: 1pt rgba(255, 255, 255, 0.06);
+    inner-highlight: none;
+}
+
+.viewer-nav-btn {
+    min-width: 28pt;
+    padding: 3pt 7pt;
+}
+
+.viewer-zoom-icon {
+    min-width: 28pt;
+    padding: 3pt 7pt;
+}
+
+.viewer-zoom-lbl {
+    min-width: 44pt;
+    padding: 3pt 8pt;
+    font-size: 11pt;
+}
+
+/* ---- Studio Workspace & Canvas (Never dims on :backdrop) ---- */
+
+.viewer-root {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: #1A1A1A;
+    color: #F0F0F0;
+}
+
+.workspace-split {
+    display: flex;
+    direction: row;
+    grow: 1;
+    background: #1A1A1A;
+}
+
+.stage-stack {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: #1A1A1A;
+}
+
+.stage-page {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: #1A1A1A;
+}
 
 .viewer-canvas {
     display: flex;
     direction: column;
     grow: 1;
-    background: linear-gradient(vertical, #1F2228, #16181C);
+    background: #1A1A1A;
 }
 
 .stage-center {
@@ -80,33 +187,47 @@ header-bar.viewer-header:backdrop {
     align: center;
     justify: center;
     grow: 1;
-    padding: 24pt;
-    gap: 16pt;
+    padding: 20pt;
+    background: #1A1A1A;
 }
+
+/* ---- Square 0pt Artboard Frame & Transparency Backdrops ---- */
 
 .artwork-frame {
     display: flex;
     align: center;
     justify: center;
-    padding: 22pt;
-    background: #252932;
+    padding: 0pt;
+    border-radius: 0pt;
     border: 1pt rgba(255, 255, 255, 0.10);
-    border-radius: 10pt;
-    inner-highlight: 1pt rgba(255, 255, 255, 0.08);
-    shadow: 0pt 6pt 22pt rgba(0, 0, 0, 0.48);
+    shadow: 0pt 4pt 18pt rgba(0, 0, 0, 0.48);
 }
 
-.stage-caption {
-    font-size: 12pt;
-    color: #9BA3B0;
-    text-align: center;
+.backdrop-dark {
+    background: #1A1A1A;
+    border: 1pt rgba(255, 255, 255, 0.10);
 }
 
-/* ---- Exact Dynamic GVEC v1 Zoom Sizes ---- */
+.backdrop-light {
+    background: #EFEFEF;
+    border: 1pt rgba(0, 0, 0, 0.16);
+}
+
+/* ---- Discrete Zoom Ladder (32pt .. 768pt) ---- */
+
+.zoom-32 {
+    width: 32pt;
+    height: 32pt;
+}
 
 .zoom-48 {
     width: 48pt;
     height: 48pt;
+}
+
+.zoom-64 {
+    width: 64pt;
+    height: 64pt;
 }
 
 .zoom-96 {
@@ -114,9 +235,9 @@ header-bar.viewer-header:backdrop {
     height: 96pt;
 }
 
-.zoom-144 {
-    width: 144pt;
-    height: 144pt;
+.zoom-128 {
+    width: 128pt;
+    height: 128pt;
 }
 
 .zoom-192 {
@@ -129,40 +250,233 @@ header-bar.viewer-header:backdrop {
     height: 256pt;
 }
 
-.zoom-320 {
-    width: 320pt;
-    height: 320pt;
+.zoom-384 {
+    width: 384pt;
+    height: 384pt;
 }
 
-/* ---- Bottom Info Bar ---- */
+.zoom-512 {
+    width: 512pt;
+    height: 512pt;
+}
 
-.info-bar {
+.zoom-640 {
+    width: 640pt;
+    height: 640pt;
+}
+
+.zoom-768 {
+    width: 768pt;
+    height: 768pt;
+}
+
+/* ---- Welcome & Inline Error States ---- */
+
+.empty-state {
+    display: flex;
+    direction: column;
+    align: center;
+    justify: center;
+    grow: 1;
+    padding: 24pt;
+    gap: 8pt;
+    background: #1A1A1A;
+}
+
+.empty-icon {
+    opacity: 0.85;
+    margin: 0pt 0pt 4pt 0pt;
+}
+
+.empty-title {
+    font-family: sans;
+    font-size: 20pt;
+    font-weight: medium;
+    color: #F0F0F0;
+    text-align: center;
+}
+
+.empty-subtitle {
+    font-family: sans;
+    font-size: 13pt;
+    font-weight: regular;
+    color: #9E9E9E;
+    text-align: center;
+    max-width: 420pt;
+    text-overflow: wrap;
+}
+
+.format-chips {
+    margin: 4pt 0pt 6pt 0pt;
+    gap: 6pt;
+}
+
+.format-chip {
+    font-family: mono;
+    font-size: 10pt;
+    font-weight: medium;
+    color: #A3A3A3;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1pt rgba(255, 255, 255, 0.09);
+    border-radius: 4pt;
+    padding: 2pt 6pt;
+}
+
+.empty-actions {
+    margin: 8pt 0pt 0pt 0pt;
+    gap: 8pt;
+}
+
+.empty-nav-actions {
+    margin: 4pt 0pt 0pt 0pt;
+    gap: 8pt;
+}
+
+/* ---- 280pt Image Properties Inspector Drawer ---- */
+
+.inspector-drawer {
+    display: flex;
+    direction: column;
+    width: 280pt;
+    min-width: 220pt;
+    background: #242424;
+    border-left: 1pt rgba(0, 0, 0, 0.55);
+    padding: 12pt;
+    gap: 10pt;
+    color: #E6E6E6;
+}
+
+.inspector-header {
+    direction: row;
+    align: center;
+    justify: between;
+    gap: 6pt;
+}
+
+.inspector-title {
+    font-family: sans;
+    font-size: 13pt;
+    font-weight: semibold;
+    color: #F0F0F0;
+}
+
+.inspector-close-btn {
+    min-width: 24pt;
+    min-height: 24pt;
+    padding: 2pt 4pt;
+}
+
+.inspector-scroll {
+    display: flex;
+    direction: column;
+    grow: 1;
+    background: #242424;
+}
+
+.inspector-body {
+    display: flex;
+    direction: column;
+    gap: 10pt;
+}
+
+.prop-grid {
+    display: flex;
+    direction: column;
+    gap: 7pt;
+}
+
+.prop-row {
+    display: flex;
+    direction: row;
+    align: start;
+    gap: 8pt;
+}
+
+.prop-key {
+    width: 72pt;
+    shrink: 0;
+    font-family: sans;
+    font-size: 11pt;
+    font-weight: regular;
+    color: #8A8A8A;
+    text-align: end;
+}
+
+.prop-val {
+    grow: 1;
+    font-family: sans;
+    font-size: 12pt;
+    font-weight: regular;
+    color: #E6E6E6;
+    text-align: start;
+    text-overflow: wrap;
+}
+
+.inspector-divider {
+    height: 1pt;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 2pt 0pt;
+}
+
+.inspector-section {
+    display: flex;
+    direction: column;
+    gap: 6pt;
+}
+
+.inspector-section-label {
+    font-family: sans;
+    font-size: 11pt;
+    font-weight: semibold;
+    color: #8A8A8A;
+}
+
+.studio-mode {
+    background: #2B2B2B;
+    color: #E6E6E6;
+    border: 1pt rgba(255, 255, 255, 0.12);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.04);
+    shadow: none;
+    font-size: 11pt;
+}
+
+.inspector-actions {
+    display: flex;
+    direction: column;
+    gap: 6pt;
+}
+
+.inspector-action-btn {
+    justify: start;
+}
+
+/* ---- 38pt Bottom Studio ActionBar ---- */
+
+.action-bar {
     display: flex;
     direction: row;
     align: center;
     justify: between;
-    min-height: 32pt;
-    padding: 6pt 14pt;
-    gap: 12pt;
-    background: #14161A;
-    border-top: 1pt rgba(255, 255, 255, 0.08);
+    height: 38pt;
+    min-height: 38pt;
+    padding: 0pt 10pt;
+    gap: 8pt;
+    background: #222222;
+    border-top: 1pt rgba(0, 0, 0, 0.55);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.04);
 }
 
-.info-name {
-    font-size: 12pt;
+.nav-counter {
+    font-family: sans;
+    font-size: 11pt;
     font-weight: medium;
-    color: #EAECEF;
+    color: #A3A3A3;
+    margin: 0pt 0pt 0pt 4pt;
 }
 
-.info-meta {
-    font-size: 11pt;
-    color: #9BA3B0;
-    text-align: center;
-}
-
-.info-scale {
-    font-size: 11pt;
-    font-weight: semibold;
-    color: #64BAFF;
-    text-align: end;
+.toolbar-divider {
+    width: 1pt;
+    height: 18pt;
+    background: rgba(255, 255, 255, 0.10);
+    margin: 0pt 2pt;
 }
