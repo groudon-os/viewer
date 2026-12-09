@@ -1,6 +1,6 @@
 <window title="Image Viewer" width="680" height="520" min-width="520" min-height="380">
     <header-bar class="viewer-header">
-        <button id="btn-open" slot="start" icon="document-open-symbolic" tooltip="Open File (Ctrl+O)" on-click="on_open">Open…</button>
+        <button id="btn-open" slot="start" class="viewer-tool-btn" icon="document-open-symbolic" tooltip="Open File (Ctrl+O)" on-click="on_open">Open…</button>
 
         <box slot="center" class="row tight header-title-group">
             <label id="hdr-title" class="viewer-title">Image Viewer Landscape</label>
@@ -28,6 +28,7 @@
                 <box class="stage-center">
                     <box id="artwork-frame" class="artwork-frame">
                         <vector id="bundle-artwork" class="zoom-144" src="icon.gvec" width="144" height="144"/>
+                        <vector id="media-canvas" class="zoom-144 hidden" width="144" height="144"/>
                         <icon id="pack-artwork" class="zoom-144 hidden" name="multimedia-photo-viewer" size="144"/>
                     </box>
                     <label id="stage-subtitle" class="stage-caption">Bundle GVEC v1 Artwork • Linear-Light Analytic Rasterizer</label>

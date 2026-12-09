@@ -1,10 +1,10 @@
 name = "Image Viewer"
 identifier = "groudon.viewer"
-summary = "Dark-canvas GVEC v1 vector and artwork viewer with live scaling"
+summary = "Dark-canvas PNG and GVEC v1 vector viewer with live scaling"
 category = "Graphics"
 runtime = "kahlua"
 entry = "main.lua"
 view = "view.uiml"
 style = "style.css"
 icon = "icon.gvec"
-permissions = ["storage_folder", "system_settings"]
+permissions = ["storage_folder"]

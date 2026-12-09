@@ -2,6 +2,19 @@
  * Strictly conforms to docs/spec/15-milotic-uiml-and-css.md (finite v1 scope).
  */
 
+header-bar.viewer-header {
+    background: linear-gradient(vertical, #252932, #1D2026);
+    color: #EAECEF;
+    border-bottom: 1pt rgba(255, 255, 255, 0.08);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.06);
+}
+
+header-bar.viewer-header:backdrop {
+    background: #1B1E24;
+    color: #8C94A2;
+    inner-highlight: none;
+}
+
 .viewer-root {
     display: flex;
     direction: column;
@@ -17,14 +30,15 @@
 .viewer-title {
     font-size: 13pt;
     font-weight: semibold;
+    color: #EAECEF;
 }
 
 .viewer-badge {
     padding: 2pt 8pt;
     border-radius: 10pt;
-    background: @accent-bg;
-    color: @accent-text;
-    border: 1pt @accent-border;
+    background: rgba(100, 186, 255, 0.16);
+    color: #8CD5FF;
+    border: 1pt rgba(100, 186, 255, 0.34);
     font-size: 11pt;
     font-weight: semibold;
 }
@@ -33,6 +47,22 @@
     min-height: 26pt;
     padding: 3pt 8pt;
     font-size: 12pt;
+    background: linear-gradient(vertical, #303540, #272B34);
+    color: #EAECEF;
+    border: 1pt rgba(255, 255, 255, 0.12);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.08);
+    shadow: none;
+}
+
+.viewer-tool-btn:hover {
+    background: linear-gradient(vertical, #3A404E, #2F3440);
+    border: 1pt rgba(255, 255, 255, 0.22);
+}
+
+.viewer-tool-btn:active {
+    background: #20232B;
+    border: 1pt rgba(255, 255, 255, 0.18);
+    inner-highlight: none;
 }
 
 /* ---- Dark Canvas Stage ---- */
@@ -97,6 +127,11 @@
 .zoom-256 {
     width: 256pt;
     height: 256pt;
+}
+
+.zoom-320 {
+    width: 320pt;
+    height: 320pt;
 }
 
 /* ---- Bottom Info Bar ---- */

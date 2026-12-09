@@ -5,7 +5,8 @@ local ZOOM_STEPS = {
     { size = 96,  cls = "zoom-96",  pct = "100%" },
     { size = 144, cls = "zoom-144", pct = "150%" },
     { size = 192, cls = "zoom-192", pct = "200%" },
-    { size = 256, cls = "zoom-256", pct = "250%" }
+    { size = 256, cls = "zoom-256", pct = "250%" },
+    { size = 320, cls = "zoom-320", pct = "300%" }
 }
 
 local DEFAULT_FIT_IDX = 4   -- 192 pt (Fit to 680x520 dark canvas)
@@ -112,6 +113,21 @@ local gallery = {
 }
 
 local gallery_idx = 1
+local active_media_path = nil
+
+local function format_bytes(bytes)
+    local b = bytes or 0
+    if b >= 1048576 then
+        local whole = math.floor(b / 1048576)
+        local tenths = math.floor(((b % 1048576) * 10) / 1048576)
+        return tostring(whole) .. "." .. tostring(tenths) .. " MiB"
+    elseif b >= 1024 then
+        local whole = math.floor(b / 1024)
+        local tenths = math.floor(((b % 1024) * 10) / 1024)
+        return tostring(whole) .. "." .. tostring(tenths) .. " KiB"
+    end
+    return tostring(b) .. " B"
+end
 
 local function apply_zoom_classes(target_id, active_cls)
     for i = 1, #ZOOM_STEPS do
@@ -131,26 +147,65 @@ local function render_current()
         return
     end
 
-    if item.kind == "bundle" then
+    local pos_str = tostring(gallery_idx) .. " / " .. tostring(#gallery)
+
+    if item.kind == "media" then
+        if active_media_path ~= item.file then
+            local reload = ui_load_media("media-canvas", item.file)
+            if reload and reload.ok then
+                active_media_path = item.file
+                item.media_kind = reload.kind or item.media_kind
+                item.width = reload.width or item.width
+                item.height = reload.height or item.height
+                item.bytes = reload.bytes or item.bytes
+            end
+        end
+        ui_add_class("bundle-artwork", "hidden")
+        ui_add_class("pack-artwork", "hidden")
+        ui_remove_class("media-canvas", "hidden")
+        apply_zoom_classes("media-canvas", z.cls)
+
+        local dims = tostring(item.width or 0) .. " × " .. tostring(item.height or 0)
+        local unit = " px"
+        if item.media_kind ~= "png" then
+            unit = " pt"
+        end
+        local size_str = format_bytes(item.bytes or 0)
+
+        ui_set_text("hdr-title", item.title)
+        ui_set_text("hdr-badge", item.badge_fmt .. " • " .. dims)
+        ui_set_text("stage-subtitle", item.caption)
+        ui_set_text("info-name", item.title .. " (" .. item.file .. ")")
+        ui_set_text("info-format", item.format .. " • " .. dims .. unit .. " • " .. size_str)
+        ui_set_text("info-scale", z.pct .. " • " .. pos_str)
+    elseif item.kind == "bundle" then
         ui_remove_class("bundle-artwork", "hidden")
+        ui_add_class("media-canvas", "hidden")
         ui_add_class("pack-artwork", "hidden")
         apply_zoom_classes("bundle-artwork", z.cls)
+
+        local dim_str = tostring(z.size) .. " × " .. tostring(z.size) .. " pt"
+        ui_set_text("hdr-title", item.title)
+        ui_set_text("hdr-badge", "GVEC v1 • " .. z.pct)
+        ui_set_text("stage-subtitle", item.caption)
+        ui_set_text("info-name", item.title .. " (" .. item.file .. ")")
+        ui_set_text("info-format", item.format .. " • " .. dim_str)
+        ui_set_text("info-scale", z.pct .. " • " .. pos_str)
     else
         ui_add_class("bundle-artwork", "hidden")
+        ui_add_class("media-canvas", "hidden")
         ui_remove_class("pack-artwork", "hidden")
         ui_set_icon("pack-artwork", item.icon)
         apply_zoom_classes("pack-artwork", z.cls)
+
+        local dim_str = tostring(z.size) .. " × " .. tostring(z.size) .. " pt"
+        ui_set_text("hdr-title", item.title)
+        ui_set_text("hdr-badge", "GVEC v1 • " .. z.pct)
+        ui_set_text("stage-subtitle", item.caption)
+        ui_set_text("info-name", item.title .. " (" .. item.file .. ")")
+        ui_set_text("info-format", item.format .. " • " .. dim_str)
+        ui_set_text("info-scale", z.pct .. " • " .. pos_str)
     end
-
-    local dim_str = tostring(z.size) .. " × " .. tostring(z.size) .. " pt"
-    local pos_str = tostring(gallery_idx) .. " / " .. tostring(#gallery)
-
-    ui_set_text("hdr-title", item.title)
-    ui_set_text("hdr-badge", "GVEC v1 • " .. z.pct)
-    ui_set_text("stage-subtitle", item.caption)
-    ui_set_text("info-name", item.title .. " (" .. item.file .. ")")
-    ui_set_text("info-format", item.format .. " • " .. dim_str)
-    ui_set_text("info-scale", z.pct .. " • " .. pos_str)
 
     ui_set_disabled("btn-zoom-out", zoom_idx <= 1)
     ui_set_disabled("btn-zoom-in", zoom_idx >= #ZOOM_STEPS)
@@ -194,34 +249,10 @@ local function basename_of(path)
     return string.sub(path, last + 1, n)
 end
 
-local function preview_icon_for_file(name)
-    local low = string.lower(name)
-    if string.find(low, "calc", 1, true) ~= nil then
-        return "accessories-calculator", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "terminal", 1, true) ~= nil then
-        return "utilities-terminal", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "code", 1, true) ~= nil then
-        return "accessories-text-editor", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "file", 1, true) ~= nil then
-        return "system-file-manager", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "setting", 1, true) ~= nil then
-        return "preferences-system", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "monitor", 1, true) ~= nil then
-        return "computer", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, "wallpaper", 1, true) ~= nil or string.find(low, ".png", 1, true) ~= nil then
-        return "preferences-desktop-wallpaper", "PNG Raster / Wallpaper Preview"
-    elseif string.find(low, ".gvec", 1, true) ~= nil then
-        return "multimedia-photo-viewer", "GVEC v1 Linear-Light Vector"
-    elseif string.find(low, ".app", 1, true) ~= nil then
-        return "system-software-install", "GRD1 .app Bundle Artwork"
-    end
-    return "multimedia-photo-viewer", "GVEC v1 Linear-Light Vector"
-end
-
 -- ---- UI Callbacks ----
 
 function on_open()
-    ui_show_file_chooser("open", "/", "", "on_file_chosen")
+    ui_show_file_chooser("open", "/home", "", "on_file_chosen")
 end
 
 function on_file_chosen(path)
@@ -229,18 +260,53 @@ function on_file_chosen(path)
         return
     end
     local base = basename_of(path)
-    local icon_name, fmt = preview_icon_for_file(base)
-    table.insert(gallery, {
+    local res = ui_load_media("media-canvas", path)
+    if not (res and res.ok) then
+        ui_show_toast("Unsupported or unreadable media: " .. base)
+        return
+    end
+
+    local is_png = (res.kind == "png")
+    local fmt = "GVEC v1 Vector"
+    local badge_fmt = "GVEC v1"
+    local caption = "Live GVEC v1 Vector • " .. path
+    if is_png then
+        fmt = "PNG Image"
+        badge_fmt = "PNG"
+        caption = "Decoded PNG Image • " .. path
+    end
+
+    local entry = {
         title = base,
         file = path,
-        kind = "icon",
-        icon = icon_name,
+        kind = "media",
+        media_kind = res.kind or "gvec",
         format = fmt,
-        caption = "Opened via Native File Chooser • " .. path
-    })
-    gallery_idx = #gallery
+        badge_fmt = badge_fmt,
+        width = res.width or 0,
+        height = res.height or 0,
+        bytes = res.bytes or 0,
+        caption = caption
+    }
+
+    local found_idx = nil
+    for i = 1, #gallery do
+        if gallery[i].kind == "media" and gallery[i].file == path then
+            found_idx = i
+            break
+        end
+    end
+    if found_idx ~= nil then
+        gallery[found_idx] = entry
+        gallery_idx = found_idx
+    else
+        table.insert(gallery, entry)
+        gallery_idx = #gallery
+    end
+
+    active_media_path = path
     render_current()
-    ui_show_toast("Opened " .. base)
+    ui_show_toast("Opened " .. base .. " (" .. fmt .. ")")
 end
 
 function on_zoom_out()
