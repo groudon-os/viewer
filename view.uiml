@@ -112,7 +112,7 @@
 
                             <box class="inspector-section">
                                 <label class="inspector-section-label">Backdrop</label>
-                                <mode-buttons id="prop-backdrop" class="studio-mode" items="Checker,Dark,Light" selected="0" on-change="on_backdrop_mode"/>
+                                <mode-buttons id="prop-backdrop" class="studio-mode" items="Checker|Dark|Light" selected="0" on-change="on_backdrop_mode"/>
                             </box>
 
                             <box class="inspector-divider"/>

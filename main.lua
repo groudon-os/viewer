@@ -1078,13 +1078,13 @@ function on_open_menu()
     local can_zoom_in = has_canvas and (zoom_idx < #ZOOM_STEPS)
     local can_zoom_out = has_canvas and (zoom_idx > 1)
 
-    local checker_lbl = "Show Transparency Grid"
+    local checker_icon = "view-grid-symbolic"
     if backdrop_mode == 0 then
-        checker_lbl = "✓ Show Transparency Grid"
+        checker_icon = "object-select-symbolic"
     end
-    local info_lbl = "Image Properties"
+    local info_icon = "dialog-information-symbolic"
     if inspector_open then
-        info_lbl = "✓ Image Properties"
+        info_icon = "object-select-symbolic"
     end
 
     -- Exactly 16 entries (Milotic MAX_MENU_ITEMS = 16)
@@ -1096,8 +1096,8 @@ function on_open_menu()
         { id = "zoom_in",   label = "Zoom In",             icon = "zoom-in-symbolic",                 accel = "+",            disabled = not can_zoom_in },
         { id = "zoom_out",  label = "Zoom Out",            icon = "zoom-out-symbolic",                accel = "-",            disabled = not can_zoom_out },
         { separator = true },
-        { id = "checker",   label = checker_lbl,           icon = "view-grid-symbolic",               accel = "T",            disabled = not has_canvas },
-        { id = "info",      label = info_lbl,              icon = "dialog-information-symbolic",      accel = "Ctrl+I",       disabled = (view_mode == "welcome") },
+        { id = "checker",   label = "Show Transparency Grid", icon = checker_icon,                    accel = "T",            disabled = not has_canvas },
+        { id = "info",      label = "Image Properties",    icon = info_icon,                          accel = "Ctrl+I",       disabled = (view_mode == "welcome") },
         { id = "reload",    label = "Reload File",         icon = "view-refresh-symbolic",            accel = "F5",           disabled = not has_file },
         { separator = true },
         { id = "copy_path", label = "Copy File Path",      icon = "edit-copy-symbolic",               accel = "Ctrl+Shift+C", disabled = (view_mode == "welcome") },
